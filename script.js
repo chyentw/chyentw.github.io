@@ -1,5 +1,5 @@
 // Date shown in the footer as "Last Updated" (YYYY-MM-DD). Update it whenever content changes.
-const SITE_LAST_UPDATED = '2026-12-11';
+const SITE_LAST_UPDATED = '2026-12-12';
 
 // ============================================================
 // Publications Data
@@ -370,6 +370,14 @@ function setPubFilter(btn, topic) {
             const count = [...sec.querySelectorAll('.publication-entry')].filter(e => e.style.display !== 'none').length;
             badge.textContent = count;
         }
+
+        // Show the † footnote only when a visible entry uses it
+        const note = sec.querySelector('.pub-footnote');
+        if (note) {
+            const hasEq = [...sec.querySelectorAll('.publication-entry[data-eq]')]
+                .some(e => e.style.display !== 'none');
+            note.style.display = hasEq ? '' : 'none';
+        }
     });
 }
 
@@ -383,6 +391,11 @@ function renderPubGroup(title, list, total) {
         list.filter(p => p.year === year).forEach(p => { html += renderPubEntry(p); });
         html += `</div>`;
     });
+
+    // Explain † once per section when any entry in it marks equal contribution
+    if (list.some(p => p.authors.includes('†'))) {
+        html += `<p class="pub-footnote">† Equal contribution</p>`;
+    }
 
     html += `</div>`;
     return html;
@@ -413,7 +426,10 @@ function renderPubEntry(p) {
             `</div>`;
     }
 
-    return `<div class="publication-entry" data-topics="${topicsAttr}">
+    // Flag entries with † so the section footnote can follow the filter
+    const eqAttr = p.authors.includes('†') ? ' data-eq="1"' : '';
+
+    return `<div class="publication-entry" data-topics="${topicsAttr}"${eqAttr}>
         <div class="publication-authors">${p.authors}</div>
         <div class="publication-title">"${p.title},"</div>
         <div class="publication-venue">${p.venue}</div>
@@ -454,6 +470,10 @@ function renderResearchPubs() {
                 </div>`;
             });
             html += `<button class="show-more-btn" onclick="togglePublications(this)">Show More</button>`;
+        }
+
+        if (topicPubs.some(p => p.authors.includes('†'))) {
+            html += `<p class="pub-footnote">† Equal contribution</p>`;
         }
 
         container.innerHTML = html;
