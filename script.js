@@ -370,14 +370,6 @@ function setPubFilter(btn, topic) {
             const count = [...sec.querySelectorAll('.publication-entry')].filter(e => e.style.display !== 'none').length;
             badge.textContent = count;
         }
-
-        // Show the † footnote only when a visible entry uses it
-        const note = sec.querySelector('.pub-footnote');
-        if (note) {
-            const hasEq = [...sec.querySelectorAll('.publication-entry[data-eq]')]
-                .some(e => e.style.display !== 'none');
-            note.style.display = hasEq ? '' : 'none';
-        }
     });
 }
 
@@ -391,11 +383,6 @@ function renderPubGroup(title, list, total) {
         list.filter(p => p.year === year).forEach(p => { html += renderPubEntry(p); });
         html += `</div>`;
     });
-
-    // Explain † once per section when any entry in it marks equal contribution
-    if (list.some(p => p.authors.includes('†'))) {
-        html += `<p class="pub-footnote">† Equal contribution</p>`;
-    }
 
     html += `</div>`;
     return html;
@@ -426,11 +413,13 @@ function renderPubEntry(p) {
             `</div>`;
     }
 
-    // Flag entries with † so the section footnote can follow the filter
-    const eqAttr = p.authors.includes('†') ? ' data-eq="1"' : '';
+    // Entries that mark co-first authors with † explain it right after the author list
+    const eqNote = p.authors.includes('†')
+        ? ` <span class="pub-eq-note">(† Equal contribution)</span>`
+        : '';
 
-    return `<div class="publication-entry" data-topics="${topicsAttr}"${eqAttr}>
-        <div class="publication-authors">${p.authors}</div>
+    return `<div class="publication-entry" data-topics="${topicsAttr}">
+        <div class="publication-authors">${p.authors}${eqNote}</div>
         <div class="publication-title">"${p.title},"</div>
         <div class="publication-venue">${p.venue}</div>
         ${pillsHtml}
