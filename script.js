@@ -1,5 +1,5 @@
 // Date shown in the footer as "Last Updated" (YYYY-MM-DD). Update it whenever content changes.
-const SITE_LAST_UPDATED = '2026-11-25';
+const SITE_LAST_UPDATED = '2026-12-11';
 
 // ============================================================
 // Publications Data
