@@ -8,9 +8,9 @@ const publications = [
     // ---- Journal Papers ----
     {
         type: 'journal', year: 2026,
-        authors: 'Yao-Feng Hu, <strong>Chia-Heng Yen</strong>, Yen-Cheng Lin, Ting-Yu Chen, and Shinn-Ying Ho',
+        authors: 'Yao-Feng Hu†, <strong>Chia-Heng Yen</strong>†, Yen-Cheng Lin, Ting-Yu Chen, and Shinn-Ying Ho',
         title: 'Prediction of eGFR and uACR Using Evolutionary Learning for Identifying High-Risk Individuals in Renal Disease Prevention',
-        venue: 'Journal of Clinical Laboratory Analysis, 2026.',
+        venue: 'Journal of Clinical Laboratory Analysis, vol. 40, no. 23, Art. no. e70371, Dec. 2026.',
         doi: 'https://doi.org/10.1002/jcla.70371',
         topics: ['biomed-data']
     },
@@ -33,7 +33,7 @@ const publications = [
     {
         type: 'journal', year: 2026,
         authors: 'Jin-Tai Yan and <strong>Chia-Heng Yen</strong>',
-        title: 'Layer-Constrained GNR Area Routing with CNT-Via Insertion for Via Minimization',
+        title: 'Layer-Constrained GNR Area Routing With CNT-Via Insertion for Via Minimization',
         venue: 'IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), vol. 45, no. 4, pp. 1677–1690, Apr. 2026.',
         doi: 'https://doi.org/10.1109/TCAD.2025.3604646',
         topics: ['physical-design']
@@ -50,7 +50,7 @@ const publications = [
         type: 'journal', year: 2024,
         authors: '<strong>Chia-Heng Yen</strong> and Jin-Tai Yan',
         title: 'Design and Analysis of Sum-Prediction Adder',
-        venue: 'Integration - the VLSI Journal, vol. 96, Art. no. 102139, May 2024.',
+        venue: 'Integration, the VLSI Journal, vol. 96, Art. no. 102139, May 2024.',
         doi: 'https://doi.org/10.1016/j.vlsi.2024.102139',
         topics: ['circuit-design']
     },
@@ -73,7 +73,7 @@ const publications = [
     {
         type: 'journal', year: 2023,
         authors: '<strong>Chia-Heng Yen</strong>, Chun-Teng Chen, Cheng-Yen Wen, Ying-Yen Chen, Jih-Nung Lee, Shu-Yi Kao, Kai-Chiang Wu, and Mango Chia-Tso Chao',
-        title: 'CNN-based Stochastic Regression for IDDQ Outlier Identification',
+        title: 'CNN-Based Stochastic Regression for IDDQ Outlier Identification',
         venue: 'IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), vol. 42, no. 11, pp. 4282–4295, Nov. 2023.',
         doi: 'https://doi.org/10.1109/TCAD.2023.3253043',
         topics: ['ic-testing']
@@ -81,7 +81,7 @@ const publications = [
     {
         type: 'journal', year: 2021,
         authors: 'I-Cheng Lee, Jo-Yu Huang, Ting-Chun Chen, <strong>Chia-Heng Yen</strong>, Nai-Chi Chiu, Hsuen-En Hwang, Jia-Guan Huang, Chien-An Liu, Gar-Yang Chau, Rheun-Chuan Lee, Yi-Ping Hung, Yee Chao, Shinn-Ying Ho, and Yi-Hsiang Huang',
-        title: 'Evolutionary Learning Derived Clinical-Radiomic Models for Predicting Early Recurrence of Hepatocellular Carcinoma After Resection',
+        title: 'Evolutionary Learning-Derived Clinical-Radiomic Models for Predicting Early Recurrence of Hepatocellular Carcinoma After Resection',
         venue: 'Liver Cancer, vol. 10, no. 6, pp. 572–582, Sep. 2021.',
         doi: 'https://doi.org/10.1159/000518728',
         topics: ['medical-image']
@@ -151,7 +151,7 @@ const publications = [
         type: 'conference', year: 2024,
         authors: 'Shu-Wen Li, <strong>Chia-Heng Yen</strong>, Shuo-Wen Chang, Ying-Hua Chu, Kai-Chiang Wu, and Mango Chia-Tso Chao',
         title: 'Wafer-View Defect-Pattern-Prominent GDBN Method Using MetaFormer Variant',
-        venue: 'IEEE International Test Conference (ITC), pp. 76–80, San Diego, CA, USA, Oct. 2024.',
+        venue: 'IEEE International Test Conference (ITC), pp. 76–80, San Diego, CA, USA, Nov. 2024.',
         doi: 'https://doi.org/10.1109/ITC51657.2024.00023',
         topics: ['ic-testing']
     },
@@ -175,7 +175,7 @@ const publications = [
         type: 'conference', year: 2023,
         authors: '<strong>Chia-Heng Yen</strong> and Jin-Tai Yan',
         title: 'Layer-Minimization-Oriented GNR Area Routing',
-        venue: 'IEEE International Conference on Electronics, Circuits and Systems (ICECS), pp. 1–4, Istanbul, Turkey, Dec. 2023.',
+        venue: 'IEEE International Conference on Electronics, Circuits and Systems (ICECS), pp. 1–4, Istanbul, Türkiye, Dec. 2023.',
         doi: 'https://doi.org/10.1109/ICECS58634.2023.10382834',
         topics: ['physical-design']
     },
@@ -189,8 +189,8 @@ const publications = [
     },
     {
         type: 'conference', year: 2020,
-        authors: 'Chun-Teng Chen, <strong>Chia-Heng Yen</strong>, Cheng-Hao Yang, Kai-Chiang Wu, Mason Chern, Ying-Yen Chen, Chun-Yi Kuo, Jih-Nung Lee, Shu-Yi Kao, and Mango Chia-Tso Chao',
-        title: 'CNN-Based Stochastic Regression for IDDQ Outlier Identification',
+        authors: 'Chun-Teng Chen, <strong>Chia-Heng Yen</strong>, Cheng-Yen Wen, Cheng-Hao Yang, Kai-Chiang Wu, Mason Chern, Ying-Yen Chen, Chun-Yi Kuo, Jih-Nung Lee, Shu-Yi Kao, and Mango Chia-Tso Chao',
+        title: 'CNN-based Stochastic Regression for IDDQ Outlier Identification',
         venue: 'IEEE VLSI Test Symposium (VTS), pp. 1–6, San Diego, CA, USA (Virtual), Apr. 2020.',
         doi: 'https://doi.org/10.1109/VTS48691.2020.9107570',
         topics: ['ic-testing']
