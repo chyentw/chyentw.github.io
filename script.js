@@ -475,9 +475,9 @@ function renderResearchPubs() {
 // ============================================================
 // Courses Data  (edit here to update the Teaching page)
 // ============================================================
-// A semester group is shown by default when it has at least one
-// non-dimmed (currently offered) course. Groups whose courses are
-// all dimmed collapse under the "Show More Courses" button.
+// Non-dimmed (currently offered) courses are shown by default.
+// Every dimmed course collapses under the "Show More Courses" button,
+// grouped by semester.
 // tags: state is one of 'offered' | 'past' | 'planned'.
 const teachingNote = 'Spring 2027 (1152 Spring Semester)';
 
@@ -632,17 +632,19 @@ function buildCoursesHtml() {
     if (teachingNote) {
         html += `<div class="course-semester-note">Currently showing: <strong>${teachingNote}</strong></div>`;
     }
+    // Per course: non-dimmed (offered this semester) courses are shown; every
+    // dimmed course (past / planned / not offered now) goes under "Show More".
+    const groupBy = list => {
+        const order = [];
+        list.forEach(c => { if (!order.includes(c.group)) order.push(c.group); });
+        return order.map(g => [g, list.filter(c => c.group === g)]);
+    };
     COURSE_LEVELS.forEach(level => {
         const levelCourses = courses.filter(c => c.level === level);
         if (!levelCourses.length) return;
         html += `<h3 class="course-section-title">${level} Courses</h3>`;
-        const order = [];
-        levelCourses.forEach(c => { if (!order.includes(c.group)) order.push(c.group); });
-        const vis = [], hid = [];
-        order.forEach(g => {
-            const gc = levelCourses.filter(c => c.group === g);
-            (gc.some(c => !c.dimmed) ? vis : hid).push([g, gc]);
-        });
+        const vis = groupBy(levelCourses.filter(c => !c.dimmed));
+        const hid = groupBy(levelCourses.filter(c => c.dimmed));
         vis.forEach(([g, gc]) => { html += renderCourseGroup(g, gc); });
         if (hid.length) {
             const gid = level.toLowerCase().replace(/[^a-z]+/g, '-') + '-more-group';
