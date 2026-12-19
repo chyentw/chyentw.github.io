@@ -573,7 +573,7 @@ const courses = [
         location: 'INS 203',
         className: 'CSE Undergraduate 2A',
         description: '',
-        dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}]
+        dimmed: false, tags: [{sem: '1152', state: 'offered'}]
     },
     {
         level: 'Undergraduate', group: 'Spring Semester',
@@ -583,7 +583,7 @@ const courses = [
         location: 'EC315 / EC316 / EC324 (NYCU)',
         className: 'CSE Undergraduate (NYCU)',
         description: '',
-        dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}]
+        dimmed: false, tags: [{sem: '1152', state: 'offered'}]
     },
     // ---- Graduate Courses ----
     {
