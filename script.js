@@ -503,7 +503,7 @@ const courses = [
         location: 'ECG B107',
         className: 'CSE Undergraduate 3B',
         description: 'This course explores the fundamental concepts, design principles, and implementation of modern operating systems, including process management, CPU scheduling, synchronization, deadlock avoidance, memory management, and file systems.',
-        dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}]
+        dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -523,7 +523,7 @@ const courses = [
         location: 'INS 203',
         className: 'CSE Undergraduate 2A',
         description: '',
-        dimmed: true, tags: [{sem: '1151', state: 'past'}]
+        dimmed: true, tags: [{sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -533,7 +533,7 @@ const courses = [
         location: 'EC315 / EC316 / EC324 (NYCU)',
         className: 'CSE Undergraduate (NYCU)',
         description: '',
-        dimmed: true, tags: [{sem: '1151', state: 'past'}]
+        dimmed: true, tags: [{sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
         level: 'Undergraduate', group: 'Summer Session',
@@ -594,7 +594,7 @@ const courses = [
         location: 'ECG 711',
         className: 'CSE Master\'s Program 1A',
         description: 'This interdisciplinary course bridges computer science and electrical engineering, focusing on IC design processes and EDA. The course enhances understanding of chip technologies and algorithmic implementation skills.',
-        dimmed: true, tags: [{sem: '1141', state: 'past'}]
+        dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
         level: 'Graduate', group: 'Fall Semester',
@@ -604,7 +604,7 @@ const courses = [
         location: 'TBD',
         className: 'CSE Master\'s Program 1A',
         description: '',
-        dimmed: true, tags: [{sem: '1161', state: 'planned'}]
+        dimmed: true, tags: [{sem: '1171', state: 'planned'}]
     },
     {
         level: 'Graduate', group: 'Spring Semester',
@@ -615,6 +615,16 @@ const courses = [
         className: 'CSE Master\'s Program 1A',
         description: 'This course covers deep learning fundamentals, model compression techniques (quantization, pruning, knowledge distillation, low-rank factorization, NAS), and hardware-accelerated deployment for real-world industry applications.',
         dimmed: false, tags: [{sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
+    },
+    {
+        level: 'Graduate', group: 'Spring Semester',
+        code: 'TBD', type: 'Elective',
+        title: 'Hardware and Systems for Deep Learning',
+        time: 'TBD',
+        location: 'TBD',
+        className: 'TBD',
+        description: '',
+        dimmed: true, tags: [{sem: '1162', state: 'planned'}]
     },
 ];
 function buildCoursesHtml() {
