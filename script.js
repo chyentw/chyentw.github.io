@@ -575,6 +575,16 @@ const courses = [
         description: '',
         dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
+    {
+        level: 'Undergraduate', group: 'Spring Semester',
+        code: 'CSCS10032', type: 'Required',
+        title: 'Basic Programming (NYCU)',
+        time: 'See course announcement',
+        location: 'EC315 / EC316 / EC324 (NYCU)',
+        className: 'CSE Undergraduate (NYCU)',
+        description: '',
+        dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}]
+    },
     // ---- Graduate Courses ----
     {
         level: 'Graduate', group: 'Fall Semester',
