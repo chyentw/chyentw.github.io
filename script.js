@@ -476,8 +476,8 @@ function renderResearchPubs() {
 // Courses Data  (edit here to update the Teaching page)
 // ============================================================
 // Non-dimmed (currently offered) courses are shown by default.
-// Every dimmed course collapses under the "Show More Courses" button,
-// grouped by semester.
+// Dimmed courses are hidden until "Show More Courses", inside their
+// own semester group.
 // tags: state is one of 'offered' | 'past' | 'planned'.
 const teachingNote = 'Spring 2027 (1152 Spring Semester)';
 
@@ -632,34 +632,34 @@ function buildCoursesHtml() {
     if (teachingNote) {
         html += `<div class="course-semester-note">Currently showing: <strong>${teachingNote}</strong></div>`;
     }
-    // Per course: non-dimmed (offered this semester) courses are shown; every
-    // dimmed course (past / planned / not offered now) goes under "Show More".
-    const groupBy = list => {
-        const order = [];
-        list.forEach(c => { if (!order.includes(c.group)) order.push(c.group); });
-        return order.map(g => [g, list.filter(c => c.group === g)]);
-    };
+    // Non-dimmed (currently offered) courses are shown by default. Dimmed courses
+    // stay inside their own semester group but are hidden until "Show More";
+    // a group with no offered course is hidden as a whole.
     COURSE_LEVELS.forEach(level => {
         const levelCourses = courses.filter(c => c.level === level);
         if (!levelCourses.length) return;
         html += `<h3 class="course-section-title">${level} Courses</h3>`;
-        const vis = groupBy(levelCourses.filter(c => !c.dimmed));
-        const hid = groupBy(levelCourses.filter(c => c.dimmed));
-        vis.forEach(([g, gc]) => { html += renderCourseGroup(g, gc); });
-        if (hid.length) {
-            const gid = level.toLowerCase().replace(/[^a-z]+/g, '-') + '-more-group';
-            html += `<div class="hidden-item course-group-hidden" id="${gid}">`;
-            hid.forEach(([g, gc]) => { html += renderCourseGroup(g, gc); });
-            html += `</div><button class="show-more-btn" onclick="toggleCourseGroup('${gid}', this)">Show More Courses</button>`;
+        const gid = level.toLowerCase().replace(/[^a-z]+/g, '-') + '-more';
+        const order = [];
+        levelCourses.forEach(c => { if (!order.includes(c.group)) order.push(c.group); });
+        const groups = order.map(g => [g, levelCourses.filter(c => c.group === g)]);
+        const hasVis = ([, gc]) => gc.some(c => !c.dimmed);
+        [...groups.filter(hasVis), ...groups.filter(g => !hasVis(g))]
+            .forEach(([g, gc]) => { html += renderCourseGroup(g, gc, gid); });
+        if (levelCourses.some(c => c.dimmed)) {
+            html += `<button class="show-more-btn" onclick="toggleCourseGroup('${gid}', this)">Show More Courses</button>`;
         }
     });
     return html;
 }
-function renderCourseGroup(label, groupCourses) {
-    return `<div class="course-semester-group"><div class="course-semester-label">${label}</div><div class="course-grid">${groupCourses.map(renderCourseCard).join('')}</div></div>`;
+function renderCourseGroup(label, groupCourses, gid) {
+    const hidden = groupCourses.every(c => c.dimmed);
+    const attr = hidden ? ` hidden-item" data-more="${gid}` : '';
+    const cards = groupCourses.map(c => renderCourseCard(c, gid)).join('');
+    return `<div class="course-semester-group${attr}"><div class="course-semester-label">${label}</div><div class="course-grid">${cards}</div></div>`;
 }
-function renderCourseCard(c) {
-    const inactive = c.dimmed ? ' course-inactive' : '';
+function renderCourseCard(c, gid) {
+    const inactive = c.dimmed ? ` course-inactive hidden-item" data-more="${gid}` : '';
     const typeCls = c.type === 'Required' ? 'tag-required' : 'tag-elective';
     const tags = (c.tags || []).map(t => `<span class="tag-${t.state}">${t.sem}</span>`).join('');
     // Info rows: render only the fields that have a value, so blank data degrades cleanly.
@@ -1163,9 +1163,8 @@ function togglePublications(button) {
 }
 
 function toggleCourseGroup(id, button) {
-    const group = document.getElementById(id);
-    const isShowing = group.classList.contains('show');
-    group.classList.toggle('show');
+    const isShowing = button.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll(`[data-more="${id}"]`).forEach(el => el.classList.toggle('show', !isShowing));
     button.textContent = isShowing ? 'Show More Courses' : 'Show Less Courses';
     button.setAttribute('aria-expanded', String(!isShowing));
 }
