@@ -479,7 +479,7 @@ function renderResearchPubs() {
 // non-dimmed (currently offered) course. Groups whose courses are
 // all dimmed collapse under the "Show More Courses" button.
 // tags: state is one of 'offered' | 'past' | 'planned'.
-const teachingNote = 'Fall 2026 (1151 Fall Semester)';
+const teachingNote = 'Spring 2027 (1152 Spring Semester)';
 
 const COURSE_LEVELS = ['Undergraduate', 'Graduate'];
 
@@ -493,7 +493,7 @@ const courses = [
         location: 'INS 301',
         className: 'CSE Undergraduate 2A',
         description: 'This course introduces the fundamentals and applications of Python. Topics progress from basic syntax to data structures, object-oriented programming, file handling, and commonly used libraries.',
-        dimmed: false, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'offered'}]
+        dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -503,7 +503,7 @@ const courses = [
         location: 'ECG B107',
         className: 'CSE Undergraduate 3B',
         description: 'This course explores the fundamental concepts, design principles, and implementation of modern operating systems, including process management, CPU scheduling, synchronization, deadlock avoidance, memory management, and file systems.',
-        dimmed: false, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'offered'}]
+        dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -513,7 +513,7 @@ const courses = [
         location: 'ECG 610',
         className: 'CSE Undergraduate 3A',
         description: 'This course develops students\' practical skills in managing modern Linux-based systems and network infrastructure, covering virtualization, enterprise network services, SSH security, system backup, and monitoring tools, with an emphasis on hands-on deployment and real-world system administration.',
-        dimmed: false, tags: [{sem: '1151', state: 'offered'}]
+        dimmed: true, tags: [{sem: '1151', state: 'past'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -523,7 +523,7 @@ const courses = [
         location: 'INS 203',
         className: 'CSE Undergraduate 2A',
         description: '',
-        dimmed: false, tags: [{sem: '1151', state: 'offered'}]
+        dimmed: true, tags: [{sem: '1151', state: 'past'}]
     },
     {
         level: 'Undergraduate', group: 'Fall Semester',
@@ -533,7 +533,7 @@ const courses = [
         location: 'EC315 / EC316 / EC324 (NYCU)',
         className: 'CSE Undergraduate (NYCU)',
         description: '',
-        dimmed: false, tags: [{sem: '1151', state: 'offered'}]
+        dimmed: true, tags: [{sem: '1151', state: 'past'}]
     },
     {
         level: 'Undergraduate', group: 'Summer Session',
@@ -549,11 +549,11 @@ const courses = [
         level: 'Undergraduate', group: 'Spring Semester',
         code: 'B5701R9E', type: 'Required',
         title: 'Digital Logic',
-        time: 'Tuesday 13:10–16:00',
+        time: 'Wednesday 09:20–12:05',
         location: 'ECG B107',
         className: 'CSE Undergraduate 1A',
         description: 'This course covers the fundamental concepts of digital logic design, including Boolean algebra, logic gates, combinational and sequential circuits, techniques for circuit reduction, and introduction to digital systems.',
-        dimmed: true, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'planned'}]
+        dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
         level: 'Undergraduate', group: 'Spring Semester',
@@ -563,7 +563,17 @@ const courses = [
         location: 'ECG 610',
         className: 'CSE Undergraduate 1A',
         description: 'A hands-on laboratory course focuses on digital logic design using breadboards and CAD tools. The course emphasizes practical skills in digital logic design, including circuit construction, debugging, and design verification.',
-        dimmed: true, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'planned'}]
+        dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
+    },
+    {
+        level: 'Undergraduate', group: 'Spring Semester',
+        code: 'B570264Z', type: 'Elective',
+        title: 'Programming Competency Assessment',
+        time: 'Wednesday 17:30–20:15',
+        location: 'INS 203',
+        className: 'CSE Undergraduate 2A',
+        description: '',
+        dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     // ---- Graduate Courses ----
     {
@@ -594,7 +604,7 @@ const courses = [
         location: 'ECG 610',
         className: 'CSE Master\'s Program 1A',
         description: 'This course covers deep learning fundamentals, model compression techniques (quantization, pruning, knowledge distillation, low-rank factorization, NAS), and hardware-accelerated deployment for real-world industry applications.',
-        dimmed: true, tags: [{sem: '1142', state: 'past'}, {sem: '1152', state: 'planned'}]
+        dimmed: false, tags: [{sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
 ];
 function buildCoursesHtml() {
