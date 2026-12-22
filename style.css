@@ -16,7 +16,7 @@
     --radius: 14px;
     --radius-sm: 8px;
     --font-heading: 'Outfit', 'Noto Sans TC', sans-serif;
-    --font-body: 'Noto Sans TC', 'Source Serif 4', sans-serif;
+    --font-body: 'Noto Sans TC', sans-serif;
     --nav-height: 60px;
 }
 
@@ -880,19 +880,6 @@ h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
 .course-section-title {
     color: var(--primary-blue); margin: 1.5rem 0 0.85rem;
     padding-bottom: 0.35rem; border-bottom: 1px solid rgba(80,148,212,0.3); font-size: 1.08rem;
-}
-
-.course-semester-group { margin-bottom: 1.5rem; }
-
-.course-semester-label {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    background: var(--gradient-blue); color: white;
-    padding: 0.25rem 0.9rem; border-radius: 15px;
-    font-size: 0.8rem; font-weight: 600; margin-bottom: 0.85rem; letter-spacing: 0.03em;
-}
-
-.course-semester-label::before {
-    content: ''; width: 6px; height: 6px; background: rgba(255,255,255,0.7); border-radius: 50%;
 }
 
 .course-grid {

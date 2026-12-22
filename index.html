@@ -54,15 +54,18 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="icon" href="images/lab_logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content" id="skip-link">Skip to main content</a>
     <section id="hero" class="hero-section">
-        <img src="images/back.jpg" alt="" class="hero-image" loading="eager" fetchpriority="high"/>
+        <picture>
+            <source type="image/webp" srcset="images/back-1280.webp 1280w, images/back.webp 2048w" sizes="100vw">
+            <img src="images/back.jpg" alt="" class="hero-image" loading="eager" fetchpriority="high" width="2048" height="1152"/>
+        </picture>
         <div class="hero-overlay">
             <img src="images/lab_logo.png" alt="Lab Logo" class="hero-logo" loading="eager"/>
             <h1 class="lab-title">Intelligent Design and Application Laboratory <br>(IDA Lab)</h1>

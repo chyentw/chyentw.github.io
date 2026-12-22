@@ -475,10 +475,11 @@ function renderResearchPubs() {
 // ============================================================
 // Courses Data  (edit here to update the Teaching page)
 // ============================================================
-// Non-dimmed (currently offered) courses are shown by default.
-// Dimmed courses are hidden until "Show More Courses", inside their
-// own semester group.
+// One card per course. Non-dimmed (offered this semester) courses are shown
+// by default; dimmed ones are hidden until "Show More Courses" (planned
+// courses first, soonest first; then past ones, most recent first). Semesters are shown only by tags.
 // tags: state is one of 'offered' | 'past' | 'planned'.
+// Fields set to 'TBD' (time, location, class, code) are not displayed.
 const teachingNote = 'Spring 2027 (1152 Spring Semester)';
 
 const COURSE_LEVELS = ['Undergraduate', 'Graduate'];
@@ -486,7 +487,7 @@ const COURSE_LEVELS = ['Undergraduate', 'Graduate'];
 const courses = [
     // ---- Undergraduate Courses ----
     {
-        level: 'Undergraduate', group: 'Fall Semester',
+        level: 'Undergraduate',
         code: 'B57022TS', type: 'Elective',
         title: 'Programming with Python',
         time: 'Monday 13:10–16:00',
@@ -496,17 +497,17 @@ const courses = [
         dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}]
     },
     {
-        level: 'Undergraduate', group: 'Fall Semester',
+        level: 'Undergraduate',
         code: 'B5703660', type: 'Required',
         title: 'Operating Systems',
-        time: 'Friday 09:20–12:05',
-        location: 'ECG B107',
+        time: 'TBD',
+        location: 'TBD',
         className: 'CSE Undergraduate 3B',
         description: 'This course explores the fundamental concepts, design principles, and implementation of modern operating systems, including process management, CPU scheduling, synchronization, deadlock avoidance, memory management, and file systems.',
         dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
-        level: 'Undergraduate', group: 'Fall Semester',
+        level: 'Undergraduate',
         code: 'B570332J', type: 'Elective',
         title: 'Systems and Network Administration',
         time: 'Monday 09:20–12:05',
@@ -516,37 +517,7 @@ const courses = [
         dimmed: true, tags: [{sem: '1151', state: 'past'}]
     },
     {
-        level: 'Undergraduate', group: 'Fall Semester',
-        code: 'B570264Z', type: 'Elective',
-        title: 'Programming Competency Assessment',
-        time: 'See course announcement',
-        location: 'INS 203',
-        className: 'CSE Undergraduate 2A',
-        description: '',
-        dimmed: true, tags: [{sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
-    },
-    {
-        level: 'Undergraduate', group: 'Fall Semester',
-        code: 'CSCS10032', type: 'Required',
-        title: 'Basic Programming (NYCU)',
-        time: 'See course announcement',
-        location: 'EC315 / EC316 / EC324 (NYCU)',
-        className: 'CSE Undergraduate (NYCU)',
-        description: '',
-        dimmed: true, tags: [{sem: '1151', state: 'past'}, {sem: '1161', state: 'planned'}]
-    },
-    {
-        level: 'Undergraduate', group: 'Summer Session',
-        code: 'CSCS10032', type: 'Required',
-        title: 'Basic Programming (NYCU)',
-        time: 'See course announcement',
-        location: 'EC315 / EC316 / EC324 (NYCU)',
-        className: 'CSE Undergraduate Summer Session',
-        description: '',
-        dimmed: true, tags: [{sem: '1143', state: 'past'}]
-    },
-    {
-        level: 'Undergraduate', group: 'Spring Semester',
+        level: 'Undergraduate',
         code: 'B5701R9E', type: 'Required',
         title: 'Digital Logic',
         time: 'Wednesday 09:20–12:05',
@@ -556,7 +527,7 @@ const courses = [
         dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
-        level: 'Undergraduate', group: 'Spring Semester',
+        level: 'Undergraduate',
         code: 'B5701R9F', type: 'Required',
         title: 'Digital Logic Laboratory',
         time: 'Wednesday 13:10–16:00',
@@ -566,38 +537,38 @@ const courses = [
         dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
-        level: 'Undergraduate', group: 'Spring Semester',
+        level: 'Undergraduate',
         code: 'B570264Z', type: 'Elective',
         title: 'Programming Competency Assessment',
         time: 'Wednesday 17:30–20:15',
         location: 'INS 203',
         className: 'CSE Undergraduate 2A',
         description: '',
-        dimmed: false, tags: [{sem: '1152', state: 'offered'}]
+        dimmed: false, tags: [{sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}, {sem: '1161', state: 'planned'}]
     },
     {
-        level: 'Undergraduate', group: 'Spring Semester',
+        level: 'Undergraduate',
         code: 'CSCS10032', type: 'Required',
         title: 'Basic Programming (NYCU)',
         time: 'See course announcement',
         location: 'EC315 / EC316 / EC324 (NYCU)',
         className: 'CSE Undergraduate (NYCU)',
         description: '',
-        dimmed: false, tags: [{sem: '1152', state: 'offered'}]
+        dimmed: false, tags: [{sem: '1143', state: 'past'}, {sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}, {sem: '1161', state: 'planned'}]
     },
     // ---- Graduate Courses ----
     {
-        level: 'Graduate', group: 'Fall Semester',
+        level: 'Graduate',
         code: 'M57015RI', type: 'Elective',
         title: 'Introduction to Electronic Design Automation',
-        time: 'Tuesday 13:10–16:00',
-        location: 'ECG 711',
+        time: 'TBD',
+        location: 'TBD',
         className: 'CSE Master\'s Program 1A',
         description: 'This interdisciplinary course bridges computer science and electrical engineering, focusing on IC design processes and EDA. The course enhances understanding of chip technologies and algorithmic implementation skills.',
         dimmed: true, tags: [{sem: '1141', state: 'past'}, {sem: '1161', state: 'planned'}]
     },
     {
-        level: 'Graduate', group: 'Fall Semester',
+        level: 'Graduate',
         code: 'M5701P9I', type: 'Elective',
         title: 'Evolutionary Computation',
         time: 'TBD',
@@ -607,7 +578,7 @@ const courses = [
         dimmed: true, tags: [{sem: '1171', state: 'planned'}]
     },
     {
-        level: 'Graduate', group: 'Spring Semester',
+        level: 'Graduate',
         code: 'M57015WQ', type: 'Elective',
         title: 'Model Optimization for Deep Learning',
         time: 'Monday 13:10–16:00',
@@ -617,7 +588,7 @@ const courses = [
         dimmed: false, tags: [{sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
-        level: 'Graduate', group: 'Spring Semester',
+        level: 'Graduate',
         code: 'TBD', type: 'Elective',
         title: 'Hardware and Systems for Deep Learning',
         time: 'TBD',
@@ -632,43 +603,39 @@ function buildCoursesHtml() {
     if (teachingNote) {
         html += `<div class="course-semester-note">Currently showing: <strong>${teachingNote}</strong></div>`;
     }
-    // Non-dimmed (currently offered) courses are shown by default. Dimmed courses
-    // stay inside their own semester group but are hidden until "Show More";
-    // a group with no offered course is hidden as a whole.
+    // Hidden order: planned courses first (soonest first), then past ones (most recent first).
+    const sems = (c, st) => (c.tags || []).filter(t => t.state === st).map(t => Number(t.sem));
+    const rank = c => {
+        const planned = sems(c, 'planned');
+        return planned.length ? [0, Math.min(...planned)] : [1, -Math.max(0, ...sems(c, 'past'))];
+    };
+    const byRank = (a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1]; };
     COURSE_LEVELS.forEach(level => {
         const levelCourses = courses.filter(c => c.level === level);
         if (!levelCourses.length) return;
-        html += `<h3 class="course-section-title">${level} Courses</h3>`;
         const gid = level.toLowerCase().replace(/[^a-z]+/g, '-') + '-more';
-        const order = [];
-        levelCourses.forEach(c => { if (!order.includes(c.group)) order.push(c.group); });
-        const groups = order.map(g => [g, levelCourses.filter(c => c.group === g)]);
-        const hasVis = ([, gc]) => gc.some(c => !c.dimmed);
-        [...groups.filter(hasVis), ...groups.filter(g => !hasVis(g))]
-            .forEach(([g, gc]) => { html += renderCourseGroup(g, gc, gid); });
-        if (levelCourses.some(c => c.dimmed)) {
+        const shown = levelCourses.filter(c => !c.dimmed);
+        const more = levelCourses.filter(c => c.dimmed).sort(byRank);
+        html += `<h3 class="course-section-title">${level} Courses</h3>`;
+        html += `<div class="course-grid">${[...shown, ...more].map(c => renderCourseCard(c, gid)).join('')}</div>`;
+        if (more.length) {
             html += `<button class="show-more-btn" onclick="toggleCourseGroup('${gid}', this)">Show More Courses</button>`;
         }
     });
     return html;
-}
-function renderCourseGroup(label, groupCourses, gid) {
-    const hidden = groupCourses.every(c => c.dimmed);
-    const attr = hidden ? ` hidden-item" data-more="${gid}` : '';
-    const cards = groupCourses.map(c => renderCourseCard(c, gid)).join('');
-    return `<div class="course-semester-group${attr}"><div class="course-semester-label">${label}</div><div class="course-grid">${cards}</div></div>`;
 }
 function renderCourseCard(c, gid) {
     const inactive = c.dimmed ? ` course-inactive hidden-item" data-more="${gid}` : '';
     const typeCls = c.type === 'Required' ? 'tag-required' : 'tag-elective';
     const tags = (c.tags || []).map(t => `<span class="tag-${t.state}">${t.sem}</span>`).join('');
     // Info rows: render only the fields that have a value, so blank data degrades cleanly.
+    const known = v => v && v !== 'TBD';
     const info = [['Time', c.time], ['Location', c.location], ['Class', c.className]]
-        .filter(([, v]) => v)
+        .filter(([, v]) => known(v))
         .map(([k, v]) => `<span><strong>${k}:</strong> ${v}</span>`)
-        .join('');
+        .join('') || '<span>Details to be announced</span>';
     return `<div class="course-card${inactive}" onclick="toggleCourseCard(this)">`
-        + `<div class="course-card-header"><div class="course-code">${c.code}</div>`
+        + `<div class="course-card-header">${known(c.code) ? `<div class="course-code">${c.code}</div>` : '<div class="course-code" style="visibility:hidden" aria-hidden="true">TBD</div>'}`
         + `<span class="course-type-tag ${typeCls}">${c.type}</span></div>`
         + `<div class="course-title">${c.title}</div>`
         + `<div class="course-info">${info}</div>`
