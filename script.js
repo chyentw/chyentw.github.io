@@ -106,8 +106,9 @@ const publications = [
     {
         type: 'conference', year: 2026,
         authors: 'Mu-Xuan Shen and <strong>Chia-Heng Yen</strong>',
-        title: 'Graph Convolution on Fixed Die Topology for Efficient GDBN Identification',
+        title: 'Fixed-Topology Graph Convolution for Efficient GDBN Identification',
         venue: 'IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Fukuoka, Japan, Oct. 2026.',
+        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831409',
         topics: ['ic-testing']
     },
     {
@@ -115,6 +116,7 @@ const publications = [
         authors: 'Jin-Tai Yan, Chia-Hsun Yen, and <strong>Chia-Heng Yen</strong>',
         title: 'Delay-Driven GNR Routing Tree with CNT-Vias for Nano-Scale Interconnects',
         venue: 'IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Fukuoka, Japan, Oct. 2026.',
+        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831409',
         topics: ['physical-design']
     },
     {
@@ -122,6 +124,7 @@ const publications = [
         authors: 'Bing-Xin Chen and <strong>Chia-Heng Yen</strong>',
         title: 'Backdoor Attack on GNN-Based Hardware Trojan Detectors Under Continual Learning',
         venue: 'IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Fukuoka, Japan, Oct. 2026.',
+        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831497',
         topics: ['hw-security', 'ai-security']
     },
     {
@@ -129,6 +132,7 @@ const publications = [
         authors: 'Yu-Ting Hsu and <strong>Chia-Heng Yen</strong>',
         title: 'Layer-Selective ECC Allocation for BF16 KV Cache Reliability in LLM Inference',
         venue: 'IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Fukuoka, Japan, Oct. 2026.',
+        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831310',
         topics: ['ai-reliability']
     },
     {
