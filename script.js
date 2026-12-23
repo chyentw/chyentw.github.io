@@ -108,7 +108,7 @@ const publications = [
         authors: 'Mu-Xuan Shen and <strong>Chia-Heng Yen</strong>',
         title: 'Fixed-Topology Graph Convolution for Efficient GDBN Identification',
         venue: 'IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Fukuoka, Japan, Oct. 2026.',
-        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831409',
+        doi: 'https://doi.org/10.1109/APCCAS64421.2026.11831422',
         topics: ['ic-testing']
     },
     {
