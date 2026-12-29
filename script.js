@@ -527,7 +527,7 @@ const courses = [
         time: 'Wednesday 09:20–12:05',
         location: 'ECG B107',
         className: 'CSE Undergraduate 1A',
-        description: 'This course covers the fundamental concepts of digital logic design, including Boolean algebra, logic gates, combinational and sequential circuits, techniques for circuit reduction, and introduction to digital systems.',
+        description: 'This course covers the fundamental concepts of digital logic design, including Boolean algebra, logic gates, combinational and sequential circuits, techniques for circuit reduction, and an introduction to digital systems.',
         dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
@@ -537,7 +537,7 @@ const courses = [
         time: 'Wednesday 13:10–16:00',
         location: 'ECG 610',
         className: 'CSE Undergraduate 1A',
-        description: 'A hands-on laboratory course focuses on digital logic design using breadboards and CAD tools. The course emphasizes practical skills in digital logic design, including circuit construction, debugging, and design verification.',
+        description: 'This hands-on laboratory course focuses on digital logic design using breadboards and CAD tools. The course emphasizes practical skills in digital logic design, including circuit construction, debugging, and design verification.',
         dimmed: false, tags: [{sem: '1132', state: 'past'}, {sem: '1142', state: 'past'}, {sem: '1152', state: 'offered'}]
     },
     {
@@ -556,7 +556,7 @@ const courses = [
         title: 'Basic Programming (NYCU)',
         time: 'See course announcement',
         location: 'EC315 / EC316 / EC324 (NYCU)',
-        className: 'CSE Undergraduate (NYCU)',
+        className: 'CS Undergraduate (NYCU)',
         description: '',
         dimmed: false, tags: [{sem: '1143', state: 'past'}, {sem: '1151', state: 'past'}, {sem: '1152', state: 'offered'}, {sem: '1161', state: 'planned'}]
     },

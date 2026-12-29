@@ -808,7 +808,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-heading); }
 .publication-venue { color: #5a6a7a; margin-bottom: 0.4rem; font-size: 0.9rem; }
 
 .doi-link {
-    display: inline-flex; align-items: center; gap: 0.3rem;
+    display: inline; max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
     margin-top: 0.4rem; color: #2b6aa8; text-decoration: none;
     font-size: 0.85rem; transition: var(--transition);
 }
@@ -2003,3 +2003,10 @@ body {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* ── Wrapping safety: long URLs, DOIs, emails and codes never push past the screen ── */
+html { overflow-wrap: break-word; }
+a, dd, td, th, li, p, span, h1, h2, h3, h4, .publication-venue, .publication-authors, .publication-title { overflow-wrap: anywhere; }
+.pub-links > *, .course-card-header > *, .experience-item > *, .education-item > *, .award-item > *, .member-card > * { min-width: 0; max-width: 100%; }
+img, svg, video, iframe { max-width: 100%; }
+pre, code { white-space: pre-wrap; overflow-wrap: anywhere; }
